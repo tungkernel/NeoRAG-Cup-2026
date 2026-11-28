@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NeoRAG · S2B Community Question Answering System</title>
-  <meta name="description" content="A Vietnamese RAG question-answering system for the S2B community (ProPTIT, MPC, GCC). NeoRAG Cup 2026: 88.03 Private Test score, 86.17 Public Test score.">
+  <meta name="description" content="A Vietnamese RAG question-answering system for the S2B community (ProPTIT, MPC, GCC). NeoRAG Cup 2026: 86.17 Public Test score, 82.52 Private Test score (baseline 52.40).">
   <meta property="og:title" content="NeoRAG · S2B Community Question Answering System">
-  <meta property="og:description" content="Hybrid retrieval + cross-encoder reranker + Haiku. Private Test 88.03, Public Test 86.17 (baseline 52.40). Citations, contextual follow-ups, and strict abstention.">
+  <meta property="og:description" content="Hybrid retrieval + cross-encoder reranker + Haiku. Public Test 86.17, Private Test 82.52 (baseline 52.40). Citations, contextual follow-ups, and strict abstention.">
   <meta property="og:image" content="site/img/followup.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -300,26 +300,25 @@
     <section id="results">
       <div class="wrap">
         <div class="kicker">01 · RESULTS</div>
-        <h2>88.03 Private Test · 86.17 Public Test (Baseline: 52.40)</h2>
+        <h2>86.17 Public Test · 82.52 Private Test (Baseline: 52.40)</h2>
         <p class="sub">Evaluated using the official challenge benchmark: 50% for retrieval (Recall@5, MRR@5, NDCG@5), 50% for generation (String Presence, ROUGE-L, Groundedness, Relevancy, Noise Sensitivity, Abstention).</p>
 
         <div class="stats">
-          <div class="stat hl"><div class="v">88.03</div><div class="l">Private Test Score</div></div>
-          <div class="stat"><div class="v">93.40</div><div class="l">Retrieval (Private)</div></div>
-          <div class="stat"><div class="v">82.65</div><div class="l">Generation (Private)</div></div>
+          <div class="stat hl"><div class="v">86.17</div><div class="l">Public Test Score</div></div>
+          <div class="stat"><div class="v">88.55</div><div class="l">Retrieval (Public)</div></div>
+          <div class="stat"><div class="v">83.80</div><div class="l">Generation (Public)</div></div>
           <div class="stat"><div class="v">100%</div><div class="l">Abstention on Out-of-Scope</div></div>
         </div>
 
         <div class="two">
           <div class="card">
-            <h3>Public & Private Submissions</h3>
+            <h3>Public Test Submissions</h3>
             <p class="note">Iterative single-variable changes to verify attribution.</p>
             <div class="bars">
               <div class="bar-row base"><span class="name">Organizer Baseline</span><span class="track"><span class="fill" style="--w:52.4%"></span></span><span class="num">52.40</span></div>
               <div class="bar-row"><span class="name"><b>#1</b> Optimized Retrieval</span><span class="track"><span class="fill" style="--w:77.99%"></span></span><span class="num">77.99</span></div>
               <div class="bar-row"><span class="name"><b>#2</b> + Prompt v2</span><span class="track"><span class="fill" style="--w:80.1%"></span></span><span class="num">80.10</span></div>
-              <div class="bar-row"><span class="name"><b>#3</b> + Sub-query Rerank</span><span class="track"><span class="fill" style="--w:86.17%"></span></span><span class="num">86.17</span></div>
-              <div class="bar-row final"><span class="name"><b>Private #3</b> + Term & Club Boost</span><span class="track"><span class="fill" style="--w:88.03%"></span></span><span class="num">88.03</span></div>
+              <div class="bar-row final"><span class="name"><b>#3</b> + Sub-query Rerank</span><span class="track"><span class="fill" style="--w:86.17%"></span></span><span class="num">86.17</span></div>
             </div>
           </div>
           <div class="card">
@@ -343,7 +342,7 @@
       <div class="wrap">
         <div class="kicker">02 · ARCHITECTURE</div>
         <h2>Eight steps, each backed by empirical gains</h2>
-        <p class="sub">All LLM calls execute <code>claude-haiku-5-5</code> via the competition gateway. Dense embeddings (bge-m3) and cross-encoder reranker run locally. Over 20 experiments documented in the <a href="https://github.com/Luffyreals/NeoRAG-Cup-2026/blob/main/docs/experiments.md">experiments log</a>.</p>
+        <p class="sub">All LLM calls execute <code>claude-haiku-5-5</code> via the competition gateway. Dense embeddings (bge-m3) and cross-encoder reranker run locally. 18 experiments documented in the <a href="https://github.com/Luffyreals/NeoRAG-Cup-2026/blob/main/docs/experiments.md">experiments log</a>.</p>
 
         <div class="flow">
           <div class="step llm"><span class="tag">Haiku</span><h4>Query Rewrite</h4><p>Restores diacritics, expands abbreviations, decomposes complex queries into distinct sub-questions.</p><span class="delta">+0.030 · exp05</span></div>
